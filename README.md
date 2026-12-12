@@ -1,7 +1,21 @@
 # 🏠 HomeZen – Household Services App
 👋 Welcome to HomeZen – a smart and simple web application that connects users with household service providers like cleaners, tutors, and babysitters, all in one place.
 
-🔗 Live Demo: [HomeZen App](https://homezen-project.onrender.com) 
+🔗 Live Demo: [HomeZen App](https://homezen-raj.vercel.app/)
+
+## ▶️ Recruiter Demo (no signup needed)
+Open the live demo, go to **Login**, and click a demo account to auto-fill it:
+
+| Role | Username | Password | Try this flow |
+|---|---|---|---|
+| Client | `demo_client` | `homezen123` | Search → Book a service → Complete → Review |
+| Professional | `demo_pro` | `homezen123` | Add service → Accept order → Download Excel report |
+| Admin | `admin` | `admin1122` | Dashboard → Charts → Flag / delete controls |
+
+You can also register a new Client or Professional account and use it immediately. Demo data resets on redeploy.
+
+![HomeZen](static/homebg.jpg)
+
 🎥 Project Video: [Watch on YouTube](https://youtu.be/10RS5EVtGEg)
 
 ## 📌 Why I Built This
@@ -36,7 +50,7 @@ Flask – Python web framework
 
 SQLAlchemy – ORM for database modeling
 
-SQLite – Lightweight and efficient database
+SQLite – Lightweight and efficient database (seeded demo data, runs on Vercel serverless)
 
 Flask-Login & Werkzeug – Authentication & password hashing
 

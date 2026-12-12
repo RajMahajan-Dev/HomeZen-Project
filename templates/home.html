@@ -151,9 +151,28 @@
     <div class="main">
                 <h1 class="mainTitle sofia-regular" >HomeZen</h1>
         </div>
+    <div style="max-width:1100px;margin:18px auto;padding:0 16px;text-align:center;font-family:Georgia,serif;">
+      <div style="background:rgba(255,255,255,.92);border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);">
+        <div style="font-weight:700;font-size:18px;">Try the live demo in 10 seconds</div>
+        <div style="margin-top:8px;">Client: Login &rarr; Search &rarr; Book a Service &rarr; Complete &amp; Review</div>
+        <div>Professional: Login &rarr; Add Service &rarr; Accept Order &rarr; Download Excel Report</div>
+        <div style="margin-top:10px;">
+          <a class="btn btn-primary" href="/login">Open Demo Login</a>
+          <a class="btn btn-outline-dark" href="/our_growth">See Our Growth</a>
+        </div>
+        {% if counts %}
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;">
+          <span><strong>{{ counts.services }}</strong> services</span>
+          <span><strong>{{ counts.professionals }}</strong> professionals</span>
+          <span><strong>{{ counts.clients }}</strong> clients</span>
+          <span><strong>{{ counts.completed }}</strong> orders completed</span>
+        </div>
+        {% endif %}
+      </div>
+    </div>
     <div>
           <div class="cards"> <div class="card" style="width: 18rem;">
-            <img src="..\static\Salon.jpg" class="card-img-top" alt="...">
+            <img src="/static/Salon.jpg" class="card-img-top" alt="...">
             <div class="card-body">
               <h5 class="card-title">Home Salon</h5>
               <p class="card-text">Get beauty and grooming services at home by experienced professionals, including facials, haircuts, and spa treatments, tailored to your convenience.</p>
@@ -161,7 +180,7 @@
           </div>
 
           <div class="card" style="width: 18rem;">
-            <img src="..\static\Cook.jpg" class="card-img-top" alt="...">
+            <img src="/static/Cook.jpg" class="card-img-top" alt="...">
             <div class="card-body">
               <h5 class="card-title">Cooking</h5>
               <p class="card-text">Hire expert chefs to cook personalized, nutritious, and delicious meals in your kitchen, catering to your specific dietary preferences.</p>
@@ -169,7 +188,7 @@
           </div>
 
           <div class="card" style="width: 18rem;">
-            <img src="..\static\Clean.jpg" class="card-img-top" alt="...">
+            <img src="/static/Clean.jpg" class="card-img-top" alt="...">
             <div class="card-body">
               <h5 class="card-title">Cleaning</h5>
               <p class="card-text">Comprehensive cleaning solutions for your home, covering dusting, mopping, and sanitization, ensuring a spotless and healthy living space.</p>
@@ -177,7 +196,7 @@
         </div>
 
         <div class="card" style="width: 18rem;">
-            <img src="..\static\security.jpg" class="card-img-top" alt="...">
+            <img src="/static/security.jpg" class="card-img-top" alt="...">
             <div class="card-body">
               <h5 class="card-title">Home Security</h5>
               <p class="card-text">State-of-the-art home security systems, including CCTV installation, alarm setup, and monitoring services, to keep your family safe.</p>
@@ -187,14 +206,14 @@
 </div>
           <div class="cards1" >
             <div class="card" style="width: 18rem;">
-              <img src="..\static\garden.jpg" class="card-img-top" alt="...">
+              <img src="/static/garden.jpg" class="card-img-top" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Gardening</h5>
                 <p class="card-text">Professional gardening services to maintain and beautify your plants, including planting, trimming, and landscaping for a vibrant green space.</p>
               </div>
             </div>
             <div class="card" style="width: 18rem;">
-              <img src="..\static\laundry.jpg" class="card-img-top" alt="...">
+              <img src="/static/laundry.jpg" class="card-img-top" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Home Laundry</h5>
                 <p class="card-text">Convenient and affordable laundry services, including washing, ironing, and dry cleaning, delivered right to your doorstep.</p>
@@ -202,7 +221,7 @@
             </div>
   
             <div class="card" style="width: 18rem;">
-              <img src="..\static\tutor.jpg" class="card-img-top" alt="...">
+              <img src="/static/tutor.jpg" class="card-img-top" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Home Tutor</h5>
                 <p class="card-text">Quality tutoring services at home for all subjects and grades, focusing on personalized attention and academic excellence.</p>
@@ -210,7 +229,7 @@
             </div>
   
             <div class="card" style="width: 18rem;">
-              <img src="..\static\repair.jpg" class="card-img-top" alt="...">
+              <img src="/static/repair.jpg" class="card-img-top" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Home Repair</h5>
                 <p class="card-text">Reliable repair services for plumbing, electrical issues, furniture, and more, handled by skilled technicians for quick and hassle-free solutions.</p>
@@ -218,7 +237,7 @@
             </div>
   
             <div class="card" style="width: 18rem;">
-              <img src="..\static\automation.jpg" class="card-img-top" alt="...">
+              <img src="/static/automation.jpg" class="card-img-top" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Hoeme Automation</h5>
                 <p class="card-text">Transform your house with smart automation systems, integrating lighting, appliances, and security controls for a futuristic living experience.</p>

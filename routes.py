@@ -6,10 +6,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import  secure_filename
 from sqlalchemy import func
 import os
-import pandas as pd
 from io import BytesIO
 from openpyxl import Workbook
-from openpyxl.utils.dataframe import dataframe_to_rows
 from openpyxl.styles import Font
 
 from app import db
@@ -20,7 +18,13 @@ routes = Blueprint('routes', __name__)
 
 @auth.route('/', methods=['POST', 'GET'])
 def Home():
-    return render_template('home.html')
+    counts = {
+        'services': Service.query.filter_by(service_flaged=False).count(),
+        'professionals': Proffessional.query.filter_by(proffessional_flaged=False).count(),
+        'clients': Client.query.filter_by(client_flaged=False).count(),
+        'completed': Order.query.filter_by(order_status='Completed').count(),
+    }
+    return render_template('home.html', counts=counts)
 
 @auth.route('/login', methods=['POST', 'GET'])
 def login():
@@ -32,7 +36,7 @@ def login():
             if check_password_hash(user.user_password, user_password):
                 if user.user_role == 1:
                     client = Client.query.filter_by(client_user_id=user.user_id).first()
-                    if client.client_flaged == True:
+                    if client and client.client_flaged == True:
                         flash('Your account has been Suspended. Contact Admin', 'danger')
                         return render_template('login.html')
                     else:
@@ -41,7 +45,7 @@ def login():
                         return redirect(url_for('routes.dashboard'))
                 elif user.user_role == 2:
                     proffessional = Proffessional.query.filter_by(proffessional_user_id=user.user_id).first()
-                    if proffessional.proffessional_flaged == True:
+                    if proffessional and proffessional.proffessional_flaged == True:
                         flash('Your account has been Suspended. Contact Admin', 'danger')
                         return render_template('login.html')
                     else:
@@ -263,7 +267,6 @@ def dashboard():
                     "Rating": f"{info.proffessional_rating:.2f}"
                 }
 
-                df_professional = pd.DataFrame([professional_info])
 
                 order_data = [
                     {
@@ -282,7 +285,6 @@ def dashboard():
                     for r in ord
                 ]
 
-                df_orders = pd.DataFrame(order_data)
 
                 wb = Workbook()
                 ws = wb.active
@@ -290,16 +292,18 @@ def dashboard():
 
                 ws.append(["Professional Information"])
                 ws.append([])
-                for row in dataframe_to_rows(df_professional, index=False, header=True):
-                    ws.append(row)
+                ws.append(list(professional_info.keys()))
+                ws.append(list(professional_info.values()))
 
                 ws.append([])
                 ws.append([])
                 ws.append(["Orders Data"])
                 ws.append([])
 
-                for row in dataframe_to_rows(df_orders, index=False, header=True):
-                    ws.append(row)
+                if order_data:
+                    ws.append(list(order_data[0].keys()))
+                    for row in order_data:
+                        ws.append(list(row.values()))
                 for cell in ws[1]:
                     cell.font = Font(bold=True, size=14)
                 for cell in ws[3]:
@@ -311,7 +315,6 @@ def dashboard():
 
                 output = BytesIO()
                 wb.save(output)
-                wb.save(f"excel_output/professional_orders_data_{info.proffessional_user_id}.xlsx")
                 output.seek(0)
                 return send_file(output,
                                  mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -735,9 +738,13 @@ def profile():
                         filename= secure_filename(file.filename)
                         uni_file = f"{dt.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
                         file_path = os.path.join(U_folder, uni_file)
-                        file.save(file_path)
-                        photo=f"static/Proff_Data/{uni_file}"
-                        proffessional.proffessional_photo = photo
+                        try:
+                            file.save(file_path)
+                            photo=f"static/Proff_Data/{uni_file}"
+                        except OSError:
+                            photo = None
+                        if photo:
+                            proffessional.proffessional_photo = photo
                 db.session.commit()
                 flash('Profile updated successfully', 'success')
             except Exception as e:
@@ -764,9 +771,13 @@ def profile():
                         filename= secure_filename(file.filename)
                         uni_file = f"{dt.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
                         file_path = os.path.join(U_folder, uni_file)
-                        file.save(file_path)
-                        photo=f"static/Client_Data/{uni_file}"
-                        client.client_photo = photo
+                        try:
+                            file.save(file_path)
+                            photo=f"static/Client_Data/{uni_file}"
+                        except OSError:
+                            photo = None
+                        if photo:
+                            client.client_photo = photo
                 db.session.commit()
                 flash('Profile updated successfully', 'success')
             except Exception as e:
@@ -803,8 +814,11 @@ def services():
                         filename= secure_filename(file.filename)
                         uni_file = f"{dt.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
                         file_path = os.path.join(U_folder, uni_file)
-                        file.save(file_path)
-                        photo=f"static/Proff_Data/{uni_file}"
+                        try:
+                            file.save(file_path)
+                            photo=f"static/Proff_Data/{uni_file}"
+                        except OSError:
+                            photo = None
 
                 new_service = Service(
                     service_name=Sname,
@@ -832,8 +846,11 @@ def services():
                                     filename= secure_filename(file.filename)
                                     uni_file = f"{dt.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
                                     file_path = os.path.join(U_folder, uni_file)
-                                    file.save(file_path)
-                                    service.service_photo=f"static/Proff_Data/{uni_file}"
+                                    try:
+                                        file.save(file_path)
+                                        service.service_photo=f"static/Proff_Data/{uni_file}"
+                                    except OSError:
+                                        pass
 
                             db.session.commit()
                             flash('Service updated successfully', 'success')
@@ -918,7 +935,7 @@ def services():
         ).all()
         return render_template('client_services.html',services=services, S_types=S_types)
     elif current_user.user_role == 3:
-        return render_template('admin_services.html')
+        return redirect(url_for('routes.dashboard'))
     else:
         return render_template('Error.html')
 
