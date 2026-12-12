@@ -352,19 +352,14 @@
       </div>
       <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Submit</button>
     </form>
-    <div style="margin-top:18px;background:rgba(224,242,241,.92);border:2px solid rgba(0,105,92,.45);border-radius:16px;padding:13px 15px;box-shadow:0 12px 28px rgba(0,77,64,.3);max-width:420px;color:#173f35;">
-      <div style="font-family:'Sofia',cursive;font-size:26px;line-height:1;color:#004d40;">Recruiter demo accounts</div>
-      <div style="font-size:14px;margin:6px 0;">Click one to fill the form, then Submit. Flow: Client books and reviews, Professional accepts orders and downloads Excel, Admin sees charts and controls.</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn btn-success btn-sm" onclick="fillDemo('demo_client','homezen123')">Client demo</button>
-        <button type="button" class="btn btn-dark btn-sm" onclick="fillDemo('demo_pro','homezen123')">Professional demo</button>
-        <button type="button" class="btn btn-outline-dark btn-sm" onclick="fillDemo('admin','admin1122')">Admin demo</button>
+    <div style="margin-top:16px;background:rgba(224,242,241,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(0,105,92,.5);border-radius:16px;padding:12px 14px;box-shadow:0 10px 24px rgba(0,77,64,.25);max-width:420px;color:#004d40;">
+      <div style="font-family:'Sofia',cursive;font-size:24px;line-height:1;">Demo login</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <button type="button" onclick="fillDemo('demo_client','homezen123')" style="background:#00796b;color:#fff;border:none;border-radius:999px;padding:7px 16px;font-weight:700;box-shadow:0 5px 14px rgba(0,105,92,.4);">Client</button>
+        <button type="button" onclick="fillDemo('demo_pro','homezen123')" style="background:#004d40;color:#fff;border:none;border-radius:999px;padding:7px 16px;font-weight:700;box-shadow:0 5px 14px rgba(0,77,64,.4);">Professional</button>
+        <button type="button" onclick="fillDemo('admin','admin1122')" style="background:rgba(255,255,255,.8);color:#004d40;border:1.5px solid #00796b;border-radius:999px;padding:6px 16px;font-weight:700;">Admin</button>
       </div>
-      <div style="font-size:13px;margin-top:8px;">
-        Client: <code>demo_client</code> / <code>homezen123</code><br>
-        Professional: <code>demo_pro</code> / <code>homezen123</code><br>
-        Admin: <code>admin</code> / <code>admin1122</code>
-      </div>
+      <div style="font-size:12.5px;margin-top:8px;color:#17594c;">Tap one, then Submit.</div>
     </div>
     <script>
       function fillDemo(handle, password) {
