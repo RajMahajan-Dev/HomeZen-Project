@@ -55,7 +55,7 @@
             text-align: center;
             font-size: 100px;
             position: relative;
-            top: 15vh;
+            top: 5vh;
         }
         .sofia-regular {
         font-family: "Sofia", cursive;
@@ -78,9 +78,9 @@
         .cards{
             display: flex;
             justify-content: space-around;
-            margin-top: 15vh;
+            margin-top: 3vh;
             padding: 3%;
-            padding-top: 5%;
+            padding-top: 2%;
         }
 
         .cards1{
@@ -151,21 +151,21 @@
     <div class="main">
                 <h1 class="mainTitle sofia-regular" >HomeZen</h1>
         </div>
-    <div style="max-width:1100px;margin:18px auto;padding:0 16px;text-align:center;font-family:Georgia,serif;">
-      <div style="background:rgba(255,255,255,.92);border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);">
-        <div style="font-weight:700;font-size:18px;">Try the live demo in 10 seconds</div>
-        <div style="margin-top:8px;">Client: Login &rarr; Search &rarr; Book a Service &rarr; Complete &amp; Review</div>
-        <div>Professional: Login &rarr; Add Service &rarr; Accept Order &rarr; Download Excel Report</div>
-        <div style="margin-top:10px;">
-          <a class="btn btn-primary" href="/login">Open Demo Login</a>
-          <a class="btn btn-outline-dark" href="/our_growth">See Our Growth</a>
+    <div style="max-width:980px;margin:9vh auto 0;padding:0 16px;text-align:center;font-family:Georgia,serif;">
+      <div style="background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid rgba(0,105,92,.45);border-radius:22px;padding:20px 22px;box-shadow:0 14px 34px rgba(0,77,64,.28);">
+        <div style="font-family:'Sofia',cursive;font-size:34px;line-height:1;color:#004d40;">Try the live demo</div>
+        <div style="margin-top:10px;color:#173f35;">Client: Login &rarr; Search &rarr; Book a Service &rarr; Complete &amp; Review</div>
+        <div style="color:#173f35;">Professional: Login &rarr; Add Service &rarr; Accept Order &rarr; Download Excel Report</div>
+        <div style="margin-top:14px;">
+          <a class="btn" href="/login" style="background:#00796b;color:#fff;border-radius:999px;padding:9px 22px;font-weight:700;box-shadow:0 6px 16px rgba(0,105,92,.4);">Open Demo Login</a>
+          <a class="btn" href="/our_growth" style="background:rgba(255,255,255,.85);color:#004d40;border:2px solid #00796b;border-radius:999px;padding:8px 20px;font-weight:700;margin-left:8px;">See Our Growth</a>
         </div>
         {% if counts %}
-        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;">
-          <span><strong>{{ counts.services }}</strong> services</span>
-          <span><strong>{{ counts.professionals }}</strong> professionals</span>
-          <span><strong>{{ counts.clients }}</strong> clients</span>
-          <span><strong>{{ counts.completed }}</strong> orders completed</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;">
+          <span style="background:#b2dfdb;color:#004d40;border-radius:999px;padding:5px 14px;"><strong>{{ counts.services }}</strong> services</span>
+          <span style="background:#b2dfdb;color:#004d40;border-radius:999px;padding:5px 14px;"><strong>{{ counts.professionals }}</strong> professionals</span>
+          <span style="background:#b2dfdb;color:#004d40;border-radius:999px;padding:5px 14px;"><strong>{{ counts.clients }}</strong> clients</span>
+          <span style="background:#b2dfdb;color:#004d40;border-radius:999px;padding:5px 14px;"><strong>{{ counts.completed }}</strong> orders completed</span>
         </div>
         {% endif %}
       </div>

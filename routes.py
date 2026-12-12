@@ -69,7 +69,7 @@ def register():
     user = User.query.filter_by(user_role=3).first()
     print(user)
     if not user:
-        new_user = User(user_name='Admin', user_handle='admin', user_password=generate_password_hash('admin1122',method='pbkdf2:sha256',salt_length=8),user_email='admin@contact.us',user_role=3)
+        new_user = User(user_name='Admin', user_handle='admin', user_password=generate_password_hash('admin1122',method='pbkdf2:sha256:10000',salt_length=8),user_email='admin@contact.us',user_role=3)
         db.session.add(new_user)
         db.session.commit()
 
@@ -84,7 +84,7 @@ def register():
         if user:
             flash('User already exists. Login Now' ,"danger")
         else:
-            new_user = User(user_name=user_name, user_handle=user_handle, user_password=generate_password_hash(user_password,method='pbkdf2:sha256',salt_length=8),user_email=user_email ,user_role=user_role)
+            new_user = User(user_name=user_name, user_handle=user_handle, user_password=generate_password_hash(user_password,method='pbkdf2:sha256:10000',salt_length=8),user_email=user_email ,user_role=user_role)
             db.session.add(new_user)
             db.session.commit()
             if new_user.user_role == 2:

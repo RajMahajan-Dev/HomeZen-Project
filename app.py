@@ -32,11 +32,16 @@ def _ensure_user(handle, name, email, role):
             user_name=name,
             user_handle=handle,
             user_password=generate_password_hash(
-                password, method='pbkdf2:sha256', salt_length=8),
+                password, method='pbkdf2:sha256:10000', salt_length=8),
             user_email=email,
             user_role=role,
         )
         db.session.add(user)
+        db.session.commit()
+    elif ':1000000$' in (user.user_password or ''):
+        password = 'admin1122' if role == 3 else 'homezen123'
+        user.user_password = generate_password_hash(
+            password, method='pbkdf2:sha256:10000', salt_length=8)
         db.session.commit()
     return user
 
